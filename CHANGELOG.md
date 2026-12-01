@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Development**: Update the tests' gems, including SemanticLogger 5.3, Sentry 7.3, Lograge 0.16, Shrine 3.11 and Sorbet 0.6.13715. Update CSpell to 10.5 and Prettier to 3.10, and the docs site to Next.js 16.4.6, lucide-react 1.77, Recharts 3.11, Biome 2.6.9 and Playwright 1.65.1.
+
+### Fixed
+
+- **Development**: Update websocket-driver to 0.9.0, which fixes GHSA-pf93-24xc-xgxc, for the ActionCable that the tests load with Rails. In the docs site's development tools, update glob to 14.0.6 (GHSA-qxr8-q827-836c), minimatch to 11.0.9 and ws to 8.23.0.
+
 ## [0.4.1] - 2026-11-20
 
 ### Changed
