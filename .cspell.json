@@ -11,7 +11,8 @@
   "overrides": [],
   "ignoreRegExpList": [
     "/\\b[A-Za-z]+&apos;[A-Za-z]+\\b/g",
-    "/\\\\e\\[[0-9;]*m/g"
+    "/\\\\e\\[[0-9;]*m/g",
+    "/\\bGHSA(-[0-9a-z]{4}){3}\\b/g"
   ],
   "useGitignore": true,
   "dictionaryDefinitions": [
