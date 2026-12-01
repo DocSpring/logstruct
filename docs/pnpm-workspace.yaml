@@ -7,10 +7,15 @@ overrides:
   # Next 15.5 pins postcss 8.4.31, which has open advisories; Next 16 moved to 8.5
   'next>postcss': ^8.5.23
   # Jest 30 still asks for glob 10 and its minimatch, which have open advisories
-  'glob@>=9.0.0 <14.0.2': ^14.0.2
-  'minimatch@>=7.0.0 <11.0.1': ^11.0.1
+  'glob@>=9.0.0 <14.0.6': ^14.0.6
+  'minimatch@>=7.0.0 <11.0.8': ^11.0.8
+  # jsdom asks for ws ^8.18, and versions before 8.23 answer every ping, so a peer can exhaust memory
+  'ws@>=8.0.0 <8.23.0': ^8.23.0
 
 auditConfig:
   ignoreGhsas:
     # deepmerge has no patched version. Only jest-config uses it here, on Jest's own config in development
     - GHSA-gcqx-w48m-w2h4
+    # cross-spawn's command injection happens only on Windows, spawning batch files. Only jest-changed-files uses it
+    # here, and the tests run on macOS and Linux
+    - GHSA-ghv9-86vm-4v8m
