@@ -29,8 +29,15 @@ class SecurityErrorsTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_empty security_lines("ip_spoof")
 
-    assert_raises(ActionDispatch::RemoteIp::IpSpoofAttackError) do
+    if ip_spoof_rescued_by_rails?
+      # Rails main (rails/rails#60619) maps the error to a 400 in rescue_responses
       get "/security/remote_ip", headers: headers
+
+      assert_response :bad_request
+    else
+      assert_raises(ActionDispatch::RemoteIp::IpSpoofAttackError) do
+        get "/security/remote_ip", headers: headers
+      end
     end
     lines = security_lines("ip_spoof")
 
@@ -40,6 +47,10 @@ class SecurityErrorsTest < ActionDispatch::IntegrationTest
   end
 
   private
+
+  def ip_spoof_rescued_by_rails?
+    ActionDispatch::ExceptionWrapper.rescue_responses.key?("ActionDispatch::RemoteIp::IpSpoofAttackError")
+  end
 
   def security_lines(event)
     ::SemanticLogger.flush
