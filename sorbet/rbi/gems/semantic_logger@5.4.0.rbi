@@ -1141,7 +1141,7 @@ module SemanticLogger::Appender
     # Subscriber#batch_by_default?, and it says why it cannot be, see Subscriber#batch_refusal. When it fails
     # after .build, it first closes the appender that .build says it created, see .close_created.
     #
-    # pkg:gem/semantic_logger#lib/semantic_logger/appender.rb:40
+    # pkg:gem/semantic_logger#lib/semantic_logger/appender.rb:41
     def factory(async: T.unsafe(nil), batch: T.unsafe(nil), max_queue_size: T.unsafe(nil), lag_check_interval: T.unsafe(nil), lag_threshold_s: T.unsafe(nil), batch_size: T.unsafe(nil), batch_seconds: T.unsafe(nil), non_blocking: T.unsafe(nil), dropped_message_report_seconds: T.unsafe(nil), async_max_retries: T.unsafe(nil), **args, &); end
 
     # Returns [SemanticLogger::Base] the supplied logger, ready to be an internal logger: the one that
@@ -1160,7 +1160,7 @@ module SemanticLogger::Appender
     # Raises ArgumentError for a SemanticLogger::Logger: it logs back into the processor, so the
     # report of an appender that fails would go to that appender, fail again, and be reported again.
     #
-    # pkg:gem/semantic_logger#lib/semantic_logger/appender.rb:159
+    # pkg:gem/semantic_logger#lib/semantic_logger/appender.rb:160
     def internal_logger(logger); end
 
     private
@@ -1175,14 +1175,14 @@ module SemanticLogger::Appender
     # It adds one destination, the first of file_name:, io:, logger:, appender:, and metric: that is given, in that
     # order, and ignores any other, see .report_ignored_destinations.
     #
-    # pkg:gem/semantic_logger#lib/semantic_logger/appender.rb:105
+    # pkg:gem/semantic_logger#lib/semantic_logger/appender.rb:106
     def build(io: T.unsafe(nil), file_name: T.unsafe(nil), appender: T.unsafe(nil), metric: T.unsafe(nil), logger: T.unsafe(nil), **args, &); end
 
     # Closes the appender that .build created, since .factory failed after creating it, such as when the appender
     # cannot be batched, and nothing else holds it, yet it may have opened its destination, such as a connection.
     # An error from closing it is ignored, so that .factory raises the one that it failed with.
     #
-    # pkg:gem/semantic_logger#lib/semantic_logger/appender.rb:89
+    # pkg:gem/semantic_logger#lib/semantic_logger/appender.rb:90
     def close_created(appender); end
 
     # Reports a deprecation warning when .build is given more than one of the destinations, in the order in which it
@@ -1191,7 +1191,7 @@ module SemanticLogger::Appender
     # pass on settings of which only one is set, such as `file_name: options[:file_name], io: options[:io]`, and v6
     # must not raise for it either. Remove in v6, raising ArgumentError in its place.
     #
-    # pkg:gem/semantic_logger#lib/semantic_logger/appender.rb:200
+    # pkg:gem/semantic_logger#lib/semantic_logger/appender.rb:201
     def report_ignored_destinations(**destinations); end
 
     # Returns [Subscriber] the appender or metric subscriber supplied as an instance, with the `option` that named it,
@@ -1202,12 +1202,12 @@ module SemanticLogger::Appender
     # Since an option of .factory that is misspelled arrives here too, the warning names the options that do apply to
     # an instance. Remove in v6, raising ArgumentError in its place.
     #
-    # pkg:gem/semantic_logger#lib/semantic_logger/appender.rb:180
+    # pkg:gem/semantic_logger#lib/semantic_logger/appender.rb:181
     def subscriber_instance(option, subscriber, **args); end
 
     # Returns [String] the words as a list in a sentence, such as "a", "a and b", or "a, b, and c".
     #
-    # pkg:gem/semantic_logger#lib/semantic_logger/appender.rb:212
+    # pkg:gem/semantic_logger#lib/semantic_logger/appender.rb:213
     def word_list(words); end
   end
 end
@@ -2371,7 +2371,9 @@ class SemanticLogger::Appender::Http < ::SemanticLogger::Subscriber
   #     Password for basic Authentication.
   #
   #   header: [Hash]
-  #     Custom HTTP headers to send with each request.
+  #     Custom HTTP headers to send with each request. Each one replaces the default header of the
+  #     same name, compared in any case, such as "content-type" for Content-Type. A header set later
+  #     through #header, or written to it directly by a subclass, is not compared in any case.
   #     Default: {} ( do not send any custom headers)
   #     Example: {"Authorization" => "Bearer BEARER_TOKEN"}
   #
@@ -2419,13 +2421,13 @@ class SemanticLogger::Appender::Http < ::SemanticLogger::Subscriber
   #   continue_timeout: [Float]
   #     Default: 1.0
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:189
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:191
   def initialize(url:, compress: T.unsafe(nil), ssl: T.unsafe(nil), username: T.unsafe(nil), password: T.unsafe(nil), header: T.unsafe(nil), proxy_url: T.unsafe(nil), open_timeout: T.unsafe(nil), read_timeout: T.unsafe(nil), continue_timeout: T.unsafe(nil), **args, &); end
 
   # Forward a batch of log messages to the HTTP Server in a single request.
   # Only used when the appender is created with `batch: true`.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:288
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:291
   def batch(logs); end
 
   # The whole batch is formatted into a single request before anything is sent, and the
@@ -2433,14 +2435,14 @@ class SemanticLogger::Appender::Http < ::SemanticLogger::Subscriber
   # request fails (see #message_error?) is split up and sent again, to find the entries at
   # fault.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:305
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:308
   def batch_all_or_nothing?; end
 
   # The HTTP appender supports batching, but only when explicitly requested
   # via `batch: true`, so that the default behaviour (one request per log
   # message) is preserved.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:297
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:300
   def batch_by_default?; end
 
   # The #batch above formats the whole batch with #format_batch, so it needs a formatter that can
@@ -2454,7 +2456,7 @@ class SemanticLogger::Appender::Http < ::SemanticLogger::Subscriber
   # whole batch with #format_batch, so it defines its own #batch_refusal, which returns
   # #format_batch_refusal, as the Custom appenders section of docs/config.md shows.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:319
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:322
   def batch_refusal; end
 
   # Closes the connection, if it is open, such as when the appender is removed, or add_appender
@@ -2464,7 +2466,7 @@ class SemanticLogger::Appender::Http < ::SemanticLogger::Subscriber
   # reopen has run, it forgets the connection it inherited instead, without finishing it, since it
   # belongs to the parent (see #reopen), and the next request starts a new one.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:275
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:278
   def close; end
 
   # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:44
@@ -2486,7 +2488,7 @@ class SemanticLogger::Appender::Http < ::SemanticLogger::Subscriber
   # discarded at once, rather than split up. A batch that could not be formatted, or that the
   # server rejected for its entries, is split up to find the entries at fault.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:336
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:339
   def fails_any_batch?(exception); end
 
   # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:44
@@ -2501,19 +2503,19 @@ class SemanticLogger::Appender::Http < ::SemanticLogger::Subscriber
   # Only the redacted url, since the instance variables hold the password, the authorization
   # headers, and any credential a subclass adds. See Subscriber#inspect.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:376
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:379
   def inspect_details; end
 
   # Forward log messages to HTTP Server
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:280
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:283
   def log(log); end
 
   # Whether the exception, raised by #log or #batch, was caused by the entries sent, rather
   # than by the destination (see Subscriber#message_error?). That includes a request the
   # server rejected (see ResponseError#rejected?), since sending it again cannot succeed.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:326
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:329
   def message_error?(exception); end
 
   # Whether the request that raised the exception from #log or #batch was never sent, because
@@ -2523,7 +2525,7 @@ class SemanticLogger::Appender::Http < ::SemanticLogger::Subscriber
   # them until the worker thread gives up after async_max_retries. Decided from the class of the
   # exception alone, as for #wrote_nothing?.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:364
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:367
   def not_sent?(exception); end
 
   # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:44
@@ -2553,7 +2555,7 @@ class SemanticLogger::Appender::Http < ::SemanticLogger::Subscriber
   # Returns [String] the scheme, host, and any non-default port of the url. Safe to log.
   # See Utils.redacted_url.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:370
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:373
   def redacted_url; end
 
   # Closes the connection, if it is open, and starts a new one, such as after a log rotation, or a
@@ -2567,7 +2569,7 @@ class SemanticLogger::Appender::Http < ::SemanticLogger::Subscriber
   # the child holds that copy open, and over plain http the server does not see the connection end
   # when the parent closes it.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:264
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:267
   def reopen; end
 
   # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:46
@@ -2598,7 +2600,7 @@ class SemanticLogger::Appender::Http < ::SemanticLogger::Subscriber
   # false: a failure of a later request would otherwise have the entries of the earlier ones,
   # which the server stored, sent again.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:352
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:355
   def wrote_nothing?(exception); end
 
   private
@@ -2606,15 +2608,15 @@ class SemanticLogger::Appender::Http < ::SemanticLogger::Subscriber
   # Returns [Net::HTTP] a new connection, not yet started, after making it the appender's. Records
   # the process that built it, which owns its connection (see #reopen).
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:384
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:396
   def build_http; end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:433
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:445
   def compress_data(data); end
 
   # Use JSON Formatter by default
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:429
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:441
   def default_formatter; end
 
   # HTTP Delete
@@ -2628,7 +2630,7 @@ class SemanticLogger::Appender::Http < ::SemanticLogger::Subscriber
   # appender, so a response other than 2xx is reported to the internal logger, and false
   # returned, rather than raised.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:463
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:475
   def delete(request_uri = T.unsafe(nil)); end
 
   # Finishes the connection, if it is open. In a child process, first forgets the connection
@@ -2637,22 +2639,22 @@ class SemanticLogger::Appender::Http < ::SemanticLogger::Subscriber
   # Used by #reopen as well as #close, rather than #reopen calling #close, so that a subclass's
   # #close is not run by a reopen.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:411
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:423
   def finish_connection; end
 
   # In a child process, forgets the connection started in the parent before a fork. See #reopen.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:419
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:431
   def forget_inherited; end
 
   # Returns [URI] the parsed url, without the url in the error raised for an invalid one.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:424
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:436
   def parse_url(url); end
 
   # HTTP Post
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:442
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:454
   def post(body, request_uri = T.unsafe(nil)); end
 
   # Process HTTP Request
@@ -2668,19 +2670,27 @@ class SemanticLogger::Appender::Http < ::SemanticLogger::Subscriber
   # would fail the same way, so that a server that cannot be reached would hold up each request
   # for twice its open_timeout.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:499
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:511
   def process_request(request, body = T.unsafe(nil)); end
 
   # HTTP Put
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:448
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:460
   def put(body, request_uri = T.unsafe(nil)); end
 
   # Connects again after a request failed. A failure to connect is reported to the internal
   # logger, and left to the next request, which connects again when the connection is not open.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:527
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:539
   def reconnect; end
+
+  # Sets the header of that name, replacing one whose name differs from it only in case, since HTTP
+  # header names are case-insensitive: otherwise both would be kept, and Net::HTTP would send only
+  # one of them, reporting the other as duplicated under -W. The name is kept as given, a String or
+  # a Symbol.
+  #
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:389
+  def replace_header(name, value); end
 
   # Applies the query string of the configured url, if any, to the uri of a request
   # that submits log data.
@@ -2692,7 +2702,7 @@ class SemanticLogger::Appender::Http < ::SemanticLogger::Subscriber
   # @param request_uri [String] path of the request, `path` by default.
   # @return [String]
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:480
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/http.rb:492
   def uri_with_query(request_uri); end
 end
 
@@ -2856,8 +2866,9 @@ class SemanticLogger::Appender::Loki < ::SemanticLogger::Appender::Http
   #     Default: 'loki/api/v1/push'
   #
   #   header: [Hash]
-  #     HTTP headers to send with every request, such as X-Scope-OrgID, merged over the
-  #     headers of the HTTP appender, whose Content-Type is already application/json.
+  #     HTTP headers to send with every request, such as X-Scope-OrgID, each replacing the header of
+  #     the HTTP appender with the same name, compared in any case, whose Content-Type is already
+  #     application/json.
   #     Default: {'Content-Type' => 'application/json'}
   #
   #   formatter: [Object|Proc|Symbol|Hash]
@@ -2870,35 +2881,35 @@ class SemanticLogger::Appender::Loki < ::SemanticLogger::Appender::Http
   #     Default: SemanticLogger::Formatters::Loki, which reports a deprecation warning without
   #     structured_metadata:, since v6 writes pid and thread as structured metadata by default.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/loki.rb:62
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/loki.rb:63
   def initialize(url: T.unsafe(nil), formatter: T.unsafe(nil), header: T.unsafe(nil), path: T.unsafe(nil), **args, &); end
 
   # Logs in batches
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/loki.rb:86
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/loki.rb:87
   def batch(logs); end
 
   # The #batch above formats the whole batch with #format_batch, so it answers as
   # Appender::Http#batch_refusal does for its own #batch: only while it is the one in use.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/loki.rb:94
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/loki.rb:95
   def batch_refusal; end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/loki.rb:79
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/loki.rb:80
   def log(log); end
 
   private
 
   # Use the Loki formatter by default
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/loki.rb:101
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/loki.rb:102
   def default_formatter; end
 
   class << self
     # Appends the ingestion path to the supplied url, keeping any query string at the
     # end of the url where Appender::Http can parse it out.
     #
-    # pkg:gem/semantic_logger#lib/semantic_logger/appender/loki.rb:73
+    # pkg:gem/semantic_logger#lib/semantic_logger/appender/loki.rb:74
     def ingestion_url(url, path); end
   end
 end
@@ -3250,6 +3261,9 @@ class SemanticLogger::Appender::Syslog < ::SemanticLogger::Subscriber
   #     Specify custom parameters to pass into Net::TCPClient.new
   #     For a list of options see the net_tcp_client documentation:
   #       https://github.com/reidmorrison/net_tcp_client/blob/master/lib/net/tcp_client/tcp_client.rb
+  #     v6 takes only policy: (:ordered or :random), connect_timeout:, write_timeout:, keepalive:, and
+  #     ssl:, plus connect_retry_count: 0, retry_count: 0, buffered: false, and connect_retry_interval:
+  #     with connect_retry_count: 0, so the others report a deprecation warning (see TcpClientOptions).
   #
   #   level: [:trace | :debug | :info | :warn | :error | :fatal]
   #     Override the log level for this appender.
@@ -3317,7 +3331,7 @@ class SemanticLogger::Appender::Syslog < ::SemanticLogger::Subscriber
   #     # Change the warn level to LOG_NOTICE level instead of a the default of LOG_WARNING.
   #     SemanticLogger.add_appender(appender: :syslog, level_map: {warn: ::Syslog::LOG_NOTICE})
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:126
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:129
   def initialize(url: T.unsafe(nil), facility: T.unsafe(nil), max_size: T.unsafe(nil), level_map: T.unsafe(nil), options: T.unsafe(nil), tcp_client: T.unsafe(nil), **args, &); end
 
   # Closes the connection to a remote syslog server, such as when the appender is removed, and forgets it, so
@@ -3329,13 +3343,13 @@ class SemanticLogger::Appender::Syslog < ::SemanticLogger::Subscriber
   # reopen has run, it forgets the client it inherited instead, without closing its connection, which
   # belongs to the parent (see #reopen).
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:231
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:242
   def close; end
 
   # Returns [SemanticLogger::Formatters::Base] default formatter for this Appender
   # depending on the protocol selected
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:270
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:281
   def default_formatter; end
 
   # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:33
@@ -3343,7 +3357,7 @@ class SemanticLogger::Appender::Syslog < ::SemanticLogger::Subscriber
 
   # Flush is called by the semantic_logger during shutdown.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:259
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:270
   def flush; end
 
   # Set the formatter from Symbol|Hash|Block, as for any appender.
@@ -3352,12 +3366,12 @@ class SemanticLogger::Appender::Syslog < ::SemanticLogger::Subscriber
   # this appender's facility, level map, and maximum packet size, whether it is supplied when
   # the appender is created or set later.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:186
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:197
   def formatter=(formatter); end
 
   # The url without any credentials. See Subscriber#inspect.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:289
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:300
   def inspect_details; end
 
   # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:33
@@ -3367,7 +3381,7 @@ class SemanticLogger::Appender::Syslog < ::SemanticLogger::Subscriber
   # first when the appender has none: after #close, or over TCP when connecting failed as it was reopened
   # after a fork.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:241
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:252
   def log(log); end
 
   # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:33
@@ -3375,7 +3389,7 @@ class SemanticLogger::Appender::Syslog < ::SemanticLogger::Subscriber
 
   # Over UDP, a log message too large for a datagram (Errno::EMSGSIZE) cannot be sent by retrying.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:264
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:275
   def message_error?(exception); end
 
   # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:33
@@ -3405,7 +3419,7 @@ class SemanticLogger::Appender::Syslog < ::SemanticLogger::Subscriber
   # the parent's connection. Over TLS, both processes would then carry on the same TLS session, so that the
   # server could not decrypt what the parent writes next.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:204
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:215
   def reopen; end
 
   # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:33
@@ -3419,20 +3433,20 @@ class SemanticLogger::Appender::Syslog < ::SemanticLogger::Subscriber
   # Closes the given TCP client or UDP socket, if any: the one that a reopen replaced, when replaced: is true.
   # Reports an error to the internal logger as a warning, rather than raising it.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:319
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:330
   def close_remote_syslog(remote_syslog, replaced: T.unsafe(nil)); end
 
   # Returns [Net::TCPClient] a new client, connected to the server, after making it the appender's. Records
   # the process that built it, which owns its connection (see #reopen).
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:297
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:308
   def connect_tcp; end
 
   # In a child process, forgets the TCP client built in the parent before a fork, and then closes the child's
   # copy of its socket's file descriptor, without a TLS shutdown: SSLSocket#to_io is the TCPSocket under it.
   # See #reopen.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:308
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:319
   def forget_inherited; end
 
   # Returns [Hash] a copy of the options given as tcp_client: (see Subscriber#copy_options), with the server
@@ -3440,7 +3454,7 @@ class SemanticLogger::Appender::Syslog < ::SemanticLogger::Subscriber
   # given: each client gets a copy of its own, which keeps the timeout for the next one, such as after a
   # reopen.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:329
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:340
   def tcp_client_options; end
 
   # Returns the supplied formatter, with this appender's facility, level map, and
@@ -3448,15 +3462,97 @@ class SemanticLogger::Appender::Syslog < ::SemanticLogger::Subscriber
   # silently ignored. Options in a
   # `{syslog: {...}}` Hash take precedence. A formatter instance keeps its own settings.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:337
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:348
   def with_packet_options(formatter); end
 end
 
 # The formatters that build remote syslog packets, and so need this appender's facility, level map,
 # and maximum packet size.
 #
-# pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:285
+# pkg:gem/semantic_logger#lib/semantic_logger/appender/syslog.rb:296
 SemanticLogger::Appender::Syslog::PACKET_FORMATTERS = T.let(T.unsafe(nil), Array)
+
+# The options of Net::TCPClient that the :tcp appender, and the :syslog appender in `tcp_client:`, hand to it,
+# which v6 no longer takes, since it connects with a connection class of its own instead of net_tcp_client.
+#
+# pkg:gem/semantic_logger#lib/semantic_logger/appender/tcp_client_options.rb:5
+module SemanticLogger::Appender::TcpClientOptions
+  class << self
+    # Reports a deprecation warning that names each of the supplied options that v6 refuses, with why, as the
+    # options of the named appender, such as ":tcp". `refused` names other options that v6 refuses for this
+    # appender, with why, such as the server of the :syslog appender, which its url gives. An option given as nil
+    # is not reported, since v6 ignores it (Net::TCPClient takes nil as the value), nor is one given a value
+    # that v6 still takes (see V6_VALUES).
+    #
+    # pkg:gem/semantic_logger#lib/semantic_logger/appender/tcp_client_options.rb:33
+    def report_deprecated(options, appender, refused = T.unsafe(nil)); end
+
+    # Returns whether the installed net_tcp_client is older than MEASURE_VERSION, after reporting a deprecation
+    # warning, as the named appender, such as ":tcp", is created, that says to update it.
+    #
+    # pkg:gem/semantic_logger#lib/semantic_logger/appender/tcp_client_options.rb:69
+    def report_outdated_gem(appender, version = T.unsafe(nil)); end
+
+    private
+
+    # Whether the option has a value that v6 still takes, as the connect_retry_interval: of no connect retries.
+    #
+    # pkg:gem/semantic_logger#lib/semantic_logger/appender/tcp_client_options.rb:80
+    def v6_value?(name, options); end
+  end
+end
+
+# The benchmark_* methods that net_tcp_client older than MEASURE_VERSION calls, without the deprecation warning
+# of Base#benchmark_debug and the others. The :tcp and :syslog appenders extend their own internal logger with
+# it, the one they give net_tcp_client, when .report_outdated_gem says it is outdated: it calls them at every
+# connection and write, on the appender's worker thread, where a warning would name no line of the
+# application, and would raise from each write where the application raises deprecation warnings, or log an
+# entry for each write where it logs them.
+#
+# pkg:gem/semantic_logger#lib/semantic_logger/appender/tcp_client_options.rb:59
+module SemanticLogger::Appender::TcpClientOptions::BenchmarkWithoutWarning
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/tcp_client_options.rb:61
+  def benchmark_debug(message, params = T.unsafe(nil), &block); end
+
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/tcp_client_options.rb:61
+  def benchmark_error(message, params = T.unsafe(nil), &block); end
+
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/tcp_client_options.rb:61
+  def benchmark_fatal(message, params = T.unsafe(nil), &block); end
+
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/tcp_client_options.rb:61
+  def benchmark_info(message, params = T.unsafe(nil), &block); end
+
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/tcp_client_options.rb:61
+  def benchmark_trace(message, params = T.unsafe(nil), &block); end
+
+  # pkg:gem/semantic_logger#lib/semantic_logger/appender/tcp_client_options.rb:61
+  def benchmark_warn(message, params = T.unsafe(nil), &block); end
+end
+
+# Each option that v6 refuses, with why, or what to use instead.
+#
+# pkg:gem/semantic_logger#lib/semantic_logger/appender/tcp_client_options.rb:11
+SemanticLogger::Appender::TcpClientOptions::DEPRECATED = T.let(T.unsafe(nil), Hash)
+
+# The first version of net_tcp_client that calls measure_* on its logger, rather than the deprecated
+# benchmark_debug and benchmark_error.
+#
+# pkg:gem/semantic_logger#lib/semantic_logger/appender/tcp_client_options.rb:51
+SemanticLogger::Appender::TcpClientOptions::MEASURE_VERSION = T.let(T.unsafe(nil), Gem::Version)
+
+# The policies that v6 keeps, of those that Net::TCPClient takes.
+#
+# pkg:gem/semantic_logger#lib/semantic_logger/appender/tcp_client_options.rb:26
+SemanticLogger::Appender::TcpClientOptions::POLICIES = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/semantic_logger#lib/semantic_logger/appender/tcp_client_options.rb:6
+SemanticLogger::Appender::TcpClientOptions::RETRIES = T.let(T.unsafe(nil), String)
+
+# The values of the deprecated options that v6 still takes, since they are what it does.
+#
+# pkg:gem/semantic_logger#lib/semantic_logger/appender/tcp_client_options.rb:23
+SemanticLogger::Appender::TcpClientOptions::V6_VALUES = T.let(T.unsafe(nil), Hash)
 
 # Writes the formatted text of log entries to an IO, such as a log file or standard output, for
 # the appenders that write to one (Appender::File and Appender::IO).
@@ -4056,56 +4152,56 @@ class SemanticLogger::Base
   #        end
   #      end
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:306
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:314
   def initialize(klass, level = T.unsafe(nil), filter = T.unsafe(nil)); end
 
   # Log a thread backtrace
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:144
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:152
   def backtrace(thread: T.unsafe(nil), level: T.unsafe(nil), message: T.unsafe(nil), payload: T.unsafe(nil), metric: T.unsafe(nil), metric_amount: T.unsafe(nil)); end
 
-  # Backward compatibility
+  # Deprecated: use measure, which takes the same arguments. Removed in v6.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:141
-  def benchmark(level, message, params = T.unsafe(nil), &block); end
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:144
+  def benchmark(level, message, params = T.unsafe(nil), &); end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:98
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:101
   def benchmark_debug(message, params = T.unsafe(nil), &block); end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:98
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:101
   def benchmark_error(message, params = T.unsafe(nil), &block); end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:98
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:101
   def benchmark_fatal(message, params = T.unsafe(nil), &block); end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:98
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:101
   def benchmark_info(message, params = T.unsafe(nil), &block); end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:98
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:101
   def benchmark_trace(message, params = T.unsafe(nil), &block); end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:98
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:101
   def benchmark_warn(message, params = T.unsafe(nil), &block); end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:98
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:101
   def debug(message = T.unsafe(nil), payload = T.unsafe(nil), exception = T.unsafe(nil), &block); end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:98
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:101
   def debug?; end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:98
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:101
   def error(message = T.unsafe(nil), payload = T.unsafe(nil), exception = T.unsafe(nil), &block); end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:98
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:101
   def error?; end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:262
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:270
   def fast_tag(tag, &); end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:98
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:101
   def fatal(message = T.unsafe(nil), payload = T.unsafe(nil), exception = T.unsafe(nil), &block); end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:98
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:101
   def fatal?; end
 
   # Class name to be logged
@@ -4118,24 +4214,24 @@ class SemanticLogger::Base
   # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:10
   def filter=(_arg0); end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:98
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:101
   def info(message = T.unsafe(nil), payload = T.unsafe(nil), exception = T.unsafe(nil), &block); end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:98
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:101
   def info?; end
 
   # Tags permanently bound to this logger instance via `#tagged` (without a block).
   # Empty for a regular (non-child) logger.
   # Only assigned to when building a child logger via `#tagged` (see #tagged_child).
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:237
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:245
   def instance_named_tags; end
 
   # Tags permanently bound to this logger instance via `#tagged` (without a block).
   # Empty for a regular (non-child) logger.
   # Only assigned to when building a child logger via `#tagged` (see #tagged_child).
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:237
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:245
   def instance_tags; end
 
   # Returns the level set by an enclosing `#with_level` block on the current fiber,
@@ -4158,30 +4254,30 @@ class SemanticLogger::Base
 
   # Write log data to underlying data storage
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:267
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:275
   def log(_log_); end
 
   # Dynamically supply the log level with every measurement call
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:131
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:134
   def measure(level, message, params = T.unsafe(nil), &block); end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:98
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:101
   def measure_debug(message, params = T.unsafe(nil), &block); end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:98
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:101
   def measure_error(message, params = T.unsafe(nil), &block); end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:98
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:101
   def measure_fatal(message, params = T.unsafe(nil), &block); end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:98
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:101
   def measure_info(message, params = T.unsafe(nil), &block); end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:98
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:101
   def measure_trace(message, params = T.unsafe(nil), &block); end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:98
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:101
   def measure_warn(message, params = T.unsafe(nil), &block); end
 
   # Class name to be logged
@@ -4194,10 +4290,10 @@ class SemanticLogger::Base
   # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:10
   def name=(_arg0); end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:231
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:239
   def named_tags; end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:252
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:260
   def pop_tags(quantity = T.unsafe(nil)); end
 
   # Returns the list of tags pushed after flattening them out and removing blanks
@@ -4207,15 +4303,15 @@ class SemanticLogger::Base
   #   to support Rails 4.
   # - For better performance with clean tags, use `SemanticLogger.push_tags`
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:245
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:253
   def push_tags(*tags); end
 
   # Whether this log entry meets the criteria to be logged by this appender.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:272
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:280
   def should_log?(log); end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:257
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:265
   def silence(new_level = T.unsafe(nil), &); end
 
   # Add the tags or named tags to the list of tags to log for this thread whilst the supplied block is active.
@@ -4252,22 +4348,22 @@ class SemanticLogger::Base
   #   unaffected. This is the recommended way to bind a logger to an object's identity:
   #     logger = SemanticLogger['Cart'].tagged(cart_id: cart.id)
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:204
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:212
   def tagged(*tags); end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:227
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:235
   def tags; end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:98
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:101
   def trace(message = T.unsafe(nil), payload = T.unsafe(nil), exception = T.unsafe(nil), &block); end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:98
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:101
   def trace?; end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:98
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:101
   def warn(message = T.unsafe(nil), payload = T.unsafe(nil), exception = T.unsafe(nil), &block); end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:98
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:101
   def warn?; end
 
   # Change the log level of this instance while the block runs, on the current fiber only.
@@ -4282,7 +4378,7 @@ class SemanticLogger::Base
   # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:48
   def with_level(level, &); end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:224
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:232
   def with_tags(*tags); end
 
   protected
@@ -4291,14 +4387,14 @@ class SemanticLogger::Base
   # Empty for a regular (non-child) logger.
   # Only assigned to when building a child logger via `#tagged` (see #tagged_child).
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:279
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:287
   def instance_named_tags=(_arg0); end
 
   # Tags permanently bound to this logger instance via `#tagged` (without a block).
   # Empty for a regular (non-child) logger.
   # Only assigned to when building a child logger via `#tagged` (see #tagged_child).
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:279
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:287
   def instance_tags=(_arg0); end
 
   private
@@ -4313,7 +4409,7 @@ class SemanticLogger::Base
   # A String result is joined to the message with Utils.join_texts, so that texts in incompatible
   # encodings, such as a UTF-8 message and a binary block result, cannot make the log call raise.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:483
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:491
   def apply_block_result(log, &block); end
 
   # Merge this logger's instance tags into the supplied Log entry.
@@ -4324,33 +4420,33 @@ class SemanticLogger::Base
   #   key conflict the logger's own identity wins (it is the more specific value).
   # Only this logger's entries are affected; the thread context is left untouched.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:405
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:413
   def apply_instance_tags(log); end
 
   # Level to use when no level has been set for this instance: the global default level.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:338
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:346
   def fallback_level; end
 
   # Level index to use when no level has been set for this instance. Unlike
   # `#fallback_level`, it honors `SemanticLogger.silence`.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:344
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:352
   def fallback_level_index; end
 
   # Whether to log the supplied message based on the current filter if any
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:354
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:362
   def filtered?(log); end
 
   # Return the level index for fast comparisons, resolved in the same order as `#level`.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:333
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:341
   def level_index; end
 
   # Log message at the specified level
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:439
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:447
   def log_internal(level, index, message = T.unsafe(nil), payload = T.unsafe(nil), exception = T.unsafe(nil), &block); end
 
   # Measure the supplied block and log the message
@@ -4358,44 +4454,44 @@ class SemanticLogger::Base
   # The options can hold untrusted data, so an option with a value that is not valid for it is
   # ignored (see Log.argument?) and its default is used instead.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:497
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:505
   def measure_internal(level, index, message, params); end
 
   # Returns the value of the measure option that is also a log argument, or nil when it is not
   # supplied or its value is not valid for that argument.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:555
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:563
   def measure_option(params, key); end
 
   # Returns the level to silence other log messages to within a measure block, or nil when none
   # is supplied or it is not a valid level.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:562
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:570
   def measure_silence_level(params); end
 
   # Ensure minimum log level is met
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:388
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:396
   def meets_log_level?(log); end
 
   # Whether the name matches the Regexp filter. A name that is not valid in its encoding, or is
   # not ASCII-compatible, which matching raises for, is matched converted to valid UTF-8 (see
   # Utils.encode_utf8_string), since a log call must not raise.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:363
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:371
   def name_matches_filter?(name); end
 
   # Build a new Log entry, layering this logger's instance tags on top of the
   # context of the thread, by default the current one.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:394
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:402
   def new_log(level, index = T.unsafe(nil), thread = T.unsafe(nil)); end
 
   # Returns a copy of this logger that permanently carries the supplied tags.
   # Positional (string) and named (Hash) tags may be mixed; they are merged on
   # top of any instance tags this logger already carries.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:418
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:426
   def tagged_child(tags); end
 
   # Whether the Regexp filter matches the name, which is valid UTF-8. A Regexp fixed to another
@@ -4404,12 +4500,12 @@ class SemanticLogger::Base
   # name that it still cannot match, such as for an encoding with no converter from UTF-8, does
   # not match.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:375
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:383
   def utf8_name_matches_filter?(name); end
 
   # Level index set for this instance by an enclosing `#with_level` block on the current fiber.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:349
+  # pkg:gem/semantic_logger#lib/semantic_logger/base.rb:357
   def with_level_index; end
 end
 
@@ -4941,8 +5037,10 @@ SemanticLogger::CoreExt::Warning::STATE = T.let(T.unsafe(nil), Symbol)
 #
 # pkg:gem/semantic_logger#lib/semantic_logger/debug_as_trace_logger.rb:5
 class SemanticLogger::DebugAsTraceLogger < ::SemanticLogger::Logger
-  # pkg:gem/semantic_logger#lib/semantic_logger/debug_as_trace_logger.rb:9
-  def benchmark_debug(message, params = T.unsafe(nil), &block); end
+  # Deprecated: use measure_debug, which takes the same arguments. Removed in v6.
+  #
+  # pkg:gem/semantic_logger#lib/semantic_logger/debug_as_trace_logger.rb:11
+  def benchmark_debug(message, params = T.unsafe(nil), &); end
 
   # pkg:gem/semantic_logger#lib/semantic_logger/debug_as_trace_logger.rb:6
   def debug(message = T.unsafe(nil), payload = T.unsafe(nil), exception = T.unsafe(nil), &block); end
@@ -6623,8 +6721,9 @@ SemanticLogger::Formatters::Loki::STRUCTURED_METADATA = T.let(T.unsafe(nil), Arr
 #
 # Notes:
 # * Line breaks are stripped from every text field: the name, thread name, file name, tags,
-#   named tags, message, payload and exception message. They are new lines and carriage
-#   returns, and the Unicode next line (U+0085), line separator (U+2028), and paragraph
+#   named tags, message, payload and exception message. They are new lines, carriage returns,
+#   vertical tabs and form feeds (which most terminals move down a line for), and the Unicode
+#   next line (U+0085), line separator (U+2028), and paragraph
 #   separator (U+2029), at which editors, browsers, and some log viewers also start a new line.
 #   With `escape_control_chars: true` they are escaped instead, the Unicode ones in the
 #   `\uXXXX` form, and so are the other control characters, as the other text formatters
@@ -6633,50 +6732,50 @@ SemanticLogger::Formatters::Loki::STRUCTURED_METADATA = T.let(T.unsafe(nil), Arr
 # * Exceptions only include the class and message, the stack trace is not shown.
 # * Exception details, when enabled, are joined onto the same line.
 #
-# pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:16
+# pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:17
 class SemanticLogger::Formatters::OneLine < ::SemanticLogger::Formatters::Default
-  # pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:75
+  # pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:80
   def exception; end
 
   # The exception details, with each line trimmed and joined by a space.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:84
+  # pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:89
   def exception_details; end
 
   # A log call can supply the backtrace that the file name and method come from.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:53
+  # pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:58
   def file_name_and_line; end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:66
+  # pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:71
   def message; end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:61
+  # pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:66
   def method_name; end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:48
+  # pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:53
   def name; end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:40
+  # pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:45
   def named_tags; end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:70
+  # pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:75
   def payload; end
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:34
+  # pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:39
   def tags; end
 
   # Shortened before its line breaks are removed or escaped, as the other text formatters do
   # (see Default#shortened_thread_name), so that an escape is never cut in two.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:30
+  # pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:35
   def thread_name; end
 
   private
 
   # Off by default, so that existing one line output does not change.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:94
+  # pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:99
   def default_log_exception_details; end
 
   # Returns [String] the value without line breaks, so that the entry stays on one line.
@@ -6687,25 +6786,31 @@ class SemanticLogger::Formatters::OneLine < ::SemanticLogger::Formatters::Defaul
   # encoding, such as a binary request body, is converted to valid UTF-8 first, since deleting
   # from it, or joining it with UTF-8 text, would raise and lose the entry.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:105
+  # pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:110
   def one_line(value); end
 end
 
-# A line break, with the white space around it, between two lines of exception details. A
-# carriage return before a line feed is part of that white space.
+# The ASCII line breaks: line feed, carriage return, vertical tab, and form feed, at which most
+# terminals move down a line, as a String#delete character set.
 #
-# pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:26
+# pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:24
+SemanticLogger::Formatters::OneLine::ASCII_LINE_BREAKS = T.let(T.unsafe(nil), String)
+
+# A line break, with the white space around it, between two lines of exception details. Any
+# of LINE_BREAKS counts, so that one on its own, such as a form feed, still leaves a space.
+#
+# pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:31
 SemanticLogger::Formatters::OneLine::DETAILS_LINE_BREAK = T.let(T.unsafe(nil), Regexp)
 
 # Every line break, as a String#delete character set.
 #
-# pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:22
+# pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:27
 SemanticLogger::Formatters::OneLine::LINE_BREAKS = T.let(T.unsafe(nil), String)
 
 # The line breaks that Unicode adds to the line feed and carriage return: next line, line
 # separator, and paragraph separator.
 #
-# pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:19
+# pkg:gem/semantic_logger#lib/semantic_logger/formatters/one_line.rb:20
 SemanticLogger::Formatters::OneLine::UNICODE_LINE_BREAKS = T.let(T.unsafe(nil), String)
 
 # Maps a log entry to an OpenTelemetry log record.
@@ -10903,21 +11008,24 @@ end
 module SemanticLogger::Test::Minitest
   # Verify a single log event has all the required attributes.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/test/minitest.rb:24
+  # pkg:gem/semantic_logger#lib/semantic_logger/test/minitest.rb:33
   def assert_semantic_logger_event(event, level: T.unsafe(nil), name: T.unsafe(nil), message: T.unsafe(nil), message_includes: T.unsafe(nil), payload: T.unsafe(nil), payload_includes: T.unsafe(nil), exception: T.unsafe(nil), exception_includes: T.unsafe(nil), backtrace: T.unsafe(nil), call_site: T.unsafe(nil), thread_name: T.unsafe(nil), tags: T.unsafe(nil), named_tags: T.unsafe(nil), context: T.unsafe(nil), level_index: T.unsafe(nil), duration: T.unsafe(nil), time: T.unsafe(nil), metric: T.unsafe(nil), metric_amount: T.unsafe(nil), dimensions: T.unsafe(nil)); end
 
   # Returns [Array<SemanticLogger::Log>] the log events from Semantic Logger
   # captured whilst executing the supplied block.
   #
+  # Pass `klass:` to capture only the log events of that class's logger. Passing the class
+  # positionally is deprecated, since v6 takes it only as `klass:`.
+  #
   # Notes:
   # - All log messages are returned regardless of the global default log level.
   #
-  # pkg:gem/semantic_logger#lib/semantic_logger/test/minitest.rb:9
+  # pkg:gem/semantic_logger#lib/semantic_logger/test/minitest.rb:12
   def semantic_logger_events(deprecated_klass = T.unsafe(nil), klass: T.unsafe(nil), silence: T.unsafe(nil), &block); end
 
   private
 
-  # pkg:gem/semantic_logger#lib/semantic_logger/test/minitest.rb:77
+  # pkg:gem/semantic_logger#lib/semantic_logger/test/minitest.rb:86
   def assert_semantic_logger_entry(event, name, expected, actual = T.unsafe(nil)); end
 end
 

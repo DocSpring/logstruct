@@ -4289,10 +4289,10 @@ class Honeybadger::Util::Stats
 end
 
 # pkg:gem/honeybadger#lib/honeybadger/util/stats.rb:5
-Honeybadger::Util::Stats::HAS_LOAD = T.let(T.unsafe(nil), FalseClass)
+Honeybadger::Util::Stats::HAS_LOAD = T.let(T.unsafe(nil), TrueClass)
 
 # pkg:gem/honeybadger#lib/honeybadger/util/stats.rb:4
-Honeybadger::Util::Stats::HAS_MEM = T.let(T.unsafe(nil), FalseClass)
+Honeybadger::Util::Stats::HAS_MEM = T.let(T.unsafe(nil), TrueClass)
 
 # The current String Honeybadger version.
 #

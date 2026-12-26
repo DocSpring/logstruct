@@ -162,8 +162,9 @@ module LogStruct
         sig { params(event: ActiveSupport::Notifications::Event).returns(T::Boolean) }
         def repeated_error_page?(event)
           request = event.payload[:request]
-          request.is_a?(::ActionDispatch::Request) && request.has_header?(ORIGINAL_PATH_HEADER) &&
-            request.get_header(ACTION_ERROR_LOGGED_HEADER) == true
+          return false unless request.is_a?(::ActionDispatch::Request) && request.has_header?(ORIGINAL_PATH_HEADER)
+
+          request.get_header(ACTION_ERROR_LOGGED_HEADER) == true
         end
 
         # Process headers from the event payload
