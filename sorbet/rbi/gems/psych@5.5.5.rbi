@@ -229,24 +229,24 @@ end
 # pkg:gem/psych#lib/psych/versions.rb:3
 module Psych
   class << self
-    # pkg:gem/psych#lib/psych.rb:729
+    # pkg:gem/psych#lib/psych.rb:744
     def add_builtin_type(type_tag, &block); end
 
     # :stopdoc:
     #
-    # pkg:gem/psych#lib/psych.rb:723
+    # pkg:gem/psych#lib/psych.rb:738
     def add_domain_type(domain, type_tag, &block); end
 
-    # pkg:gem/psych#lib/psych.rb:739
+    # pkg:gem/psych#lib/psych.rb:754
     def add_tag(tag, klass); end
 
-    # pkg:gem/psych#lib/psych.rb:755
+    # pkg:gem/psych#lib/psych.rb:770
     def config; end
 
-    # pkg:gem/psych#lib/psych.rb:767
+    # pkg:gem/psych#lib/psych.rb:782
     def domain_types; end
 
-    # pkg:gem/psych#lib/psych.rb:779
+    # pkg:gem/psych#lib/psych.rb:794
     def domain_types=(value); end
 
     # call-seq:
@@ -299,7 +299,7 @@ module Psych
     #   # Dump hash with symbol keys as string
     #   Psych.dump({a: "b"}, stringify_names: true) # => "---\na: b\n"
     #
-    # pkg:gem/psych#lib/psych.rb:515
+    # pkg:gem/psych#lib/psych.rb:530
     def dump(o, io = T.unsafe(nil), options = T.unsafe(nil)); end
 
     # Dump a list of objects as separate documents to a document stream.
@@ -308,13 +308,13 @@ module Psych
     #
     #   Psych.dump_stream("foo\n  ", {}) # => "--- ! \"foo\\n  \"\n--- {}\n"
     #
-    # pkg:gem/psych#lib/psych.rb:613
+    # pkg:gem/psych#lib/psych.rb:628
     def dump_stream(*objects); end
 
-    # pkg:gem/psych#lib/psych.rb:763
+    # pkg:gem/psych#lib/psych.rb:778
     def dump_tags; end
 
-    # pkg:gem/psych#lib/psych.rb:775
+    # pkg:gem/psych#lib/psych.rb:790
     def dump_tags=(value); end
 
     # pkg:gem/psych#lib/psych.rb:15
@@ -349,7 +349,7 @@ module Psych
     # Raises a TypeError when `yaml` parameter is NilClass.  This method is
     # similar to `safe_load` except that `Symbol` objects are allowed by default.
     #
-    # pkg:gem/psych#lib/psych.rb:369
+    # pkg:gem/psych#lib/psych.rb:384
     def load(yaml, permitted_classes: T.unsafe(nil), permitted_symbols: T.unsafe(nil), aliases: T.unsafe(nil), filename: T.unsafe(nil), fallback: T.unsafe(nil), symbolize_names: T.unsafe(nil), freeze: T.unsafe(nil), strict_integer: T.unsafe(nil), parse_symbols: T.unsafe(nil)); end
 
     # Loads the document contained in +filename+.  Returns the yaml contained in
@@ -357,7 +357,7 @@ module Psych
     # the specified +fallback+ return value, which defaults to +nil+.
     # See load for options.
     #
-    # pkg:gem/psych#lib/psych.rb:716
+    # pkg:gem/psych#lib/psych.rb:731
     def load_file(filename, **kwargs); end
 
     # Load multiple documents given in +yaml+.  Returns the parsed documents
@@ -374,13 +374,13 @@ module Psych
     #   end
     #   list # => ['foo', 'bar']
     #
-    # pkg:gem/psych#lib/psych.rb:644
+    # pkg:gem/psych#lib/psych.rb:659
     def load_stream(yaml, filename: T.unsafe(nil), fallback: T.unsafe(nil), **kwargs); end
 
-    # pkg:gem/psych#lib/psych.rb:759
+    # pkg:gem/psych#lib/psych.rb:774
     def load_tags; end
 
-    # pkg:gem/psych#lib/psych.rb:771
+    # pkg:gem/psych#lib/psych.rb:786
     def load_tags=(value); end
 
     # Parse a YAML string in +yaml+.  Returns the Psych::Nodes::Document.
@@ -402,14 +402,14 @@ module Psych
     #
     # See Psych::Nodes for more information about YAML AST.
     #
-    # pkg:gem/psych#lib/psych.rb:400
+    # pkg:gem/psych#lib/psych.rb:415
     def parse(yaml, filename: T.unsafe(nil)); end
 
     # Parse a file at +filename+. Returns the Psych::Nodes::Document.
     #
     # Raises a Psych::SyntaxError when a YAML syntax error is detected.
     #
-    # pkg:gem/psych#lib/psych.rb:412
+    # pkg:gem/psych#lib/psych.rb:427
     def parse_file(filename, fallback: T.unsafe(nil)); end
 
     # Parse a YAML string in +yaml+.  Returns the Psych::Nodes::Stream.
@@ -441,15 +441,15 @@ module Psych
     #
     # See Psych::Nodes for more information about YAML AST.
     #
-    # pkg:gem/psych#lib/psych.rb:454
+    # pkg:gem/psych#lib/psych.rb:469
     def parse_stream(yaml, filename: T.unsafe(nil), &block); end
 
     # Returns a default parser
     #
-    # pkg:gem/psych#lib/psych.rb:421
+    # pkg:gem/psych#lib/psych.rb:436
     def parser; end
 
-    # pkg:gem/psych#lib/psych.rb:735
+    # pkg:gem/psych#lib/psych.rb:750
     def remove_type(type_tag); end
 
     # call-seq:
@@ -522,7 +522,7 @@ module Psych
     #   # Dump hash with symbol keys as string
     #   Psych.dump({a: "b"}, stringify_names: true) # => "---\na: b\n"
     #
-    # pkg:gem/psych#lib/psych.rb:596
+    # pkg:gem/psych#lib/psych.rb:611
     def safe_dump(o, io = T.unsafe(nil), options = T.unsafe(nil)); end
 
     # Safely load the yaml string in +yaml+.  By default, only the following
@@ -544,6 +544,21 @@ module Psych
     #   Psych.safe_load(yaml, permitted_classes: [Date])
     #
     # Now the Date class can be loaded in addition to the classes listed above.
+    #
+    # Instance variables are not restored on String or Hash objects unless
+    # String or Hash is listed in +permitted_classes+; otherwise a
+    # Psych::DisallowedInstanceVariables exception is raised.
+    #
+    # The <tt>!ruby/marshalable</tt> tag is never loaded, even for a permitted
+    # class; a Psych::DisallowedMarshalable exception is raised instead.  Use
+    # Psych.unsafe_load to load such objects from trusted input.
+    #
+    # Permitting a class lets the YAML set arbitrary instance variables on
+    # instances of that class.  Each new instance variable name creates a
+    # symbol that is never garbage collected, so untrusted input loaded with
+    # +permitted_classes+ can grow memory without bound.  Validate untrusted
+    # YAML against a schema before loading it, for example with the
+    # yaml-schema gem (https://github.com/tenderlove/yaml-schema).
     #
     # Aliases can be explicitly allowed by changing the +aliases+ keyword argument.
     # For example:
@@ -569,7 +584,7 @@ module Psych
     #   Psych.safe_load("---\n foo: bar")                         # => {"foo"=>"bar"}
     #   Psych.safe_load("---\n foo: bar", symbolize_names: true)  # => {:foo=>"bar"}
     #
-    # pkg:gem/psych#lib/psych.rb:323
+    # pkg:gem/psych#lib/psych.rb:338
     def safe_load(yaml, permitted_classes: T.unsafe(nil), permitted_symbols: T.unsafe(nil), aliases: T.unsafe(nil), filename: T.unsafe(nil), fallback: T.unsafe(nil), symbolize_names: T.unsafe(nil), freeze: T.unsafe(nil), strict_integer: T.unsafe(nil), parse_symbols: T.unsafe(nil)); end
 
     # Safely loads the document contained in +filename+.  Returns the yaml contained in
@@ -577,7 +592,7 @@ module Psych
     # the specified +fallback+ return value, which defaults to +nil+.
     # See safe_load for options.
     #
-    # pkg:gem/psych#lib/psych.rb:705
+    # pkg:gem/psych#lib/psych.rb:720
     def safe_load_file(filename, **kwargs); end
 
     # Load multiple documents given in +yaml+. Returns the parsed documents
@@ -593,12 +608,12 @@ module Psych
     #   end
     #   list # => ['foo', 'bar']
     #
-    # pkg:gem/psych#lib/psych.rb:671
+    # pkg:gem/psych#lib/psych.rb:686
     def safe_load_stream(yaml, filename: T.unsafe(nil), permitted_classes: T.unsafe(nil), aliases: T.unsafe(nil)); end
 
     # Dump Ruby +object+ to a JSON string.
     #
-    # pkg:gem/psych#lib/psych.rb:623
+    # pkg:gem/psych#lib/psych.rb:638
     def to_json(object); end
 
     # Load +yaml+ in to a Ruby data structure.  If multiple documents are
@@ -644,7 +659,7 @@ module Psych
     # YAML documents that are supplied via user input.  Instead, please use the
     # safe_load_file method.
     #
-    # pkg:gem/psych#lib/psych.rb:694
+    # pkg:gem/psych#lib/psych.rb:709
     def unsafe_load_file(filename, **kwargs); end
   end
 end
@@ -672,52 +687,64 @@ class Psych::ClassLoader
   # pkg:gem/psych#lib/psych/class_loader.rb:23
   def initialize; end
 
-  # pkg:gem/psych#lib/psych/class_loader.rb:40
+  # pkg:gem/psych#lib/psych/class_loader.rb:50
   def big_decimal; end
 
+  # Raises if instance variables may not be restored on +obj+. The
+  # unrestricted loader allows instance variables on any object.
+  #
   # pkg:gem/psych#lib/psych/class_loader.rb:40
+  def check_ivars(obj); end
+
+  # Raises if objects may not be loaded through marshal_load. The
+  # unrestricted loader allows it for any class.
+  #
+  # pkg:gem/psych#lib/psych/class_loader.rb:45
+  def check_marshalable(klassname); end
+
+  # pkg:gem/psych#lib/psych/class_loader.rb:50
   def complex; end
 
-  # pkg:gem/psych#lib/psych/class_loader.rb:40
+  # pkg:gem/psych#lib/psych/class_loader.rb:50
   def data; end
 
-  # pkg:gem/psych#lib/psych/class_loader.rb:40
+  # pkg:gem/psych#lib/psych/class_loader.rb:50
   def date; end
 
-  # pkg:gem/psych#lib/psych/class_loader.rb:40
+  # pkg:gem/psych#lib/psych/class_loader.rb:50
   def date_time; end
 
-  # pkg:gem/psych#lib/psych/class_loader.rb:40
+  # pkg:gem/psych#lib/psych/class_loader.rb:50
   def encoding; end
 
-  # pkg:gem/psych#lib/psych/class_loader.rb:40
+  # pkg:gem/psych#lib/psych/class_loader.rb:50
   def exception; end
 
   # pkg:gem/psych#lib/psych/class_loader.rb:27
   def load(klassname); end
 
-  # pkg:gem/psych#lib/psych/class_loader.rb:40
+  # pkg:gem/psych#lib/psych/class_loader.rb:50
   def object; end
 
-  # pkg:gem/psych#lib/psych/class_loader.rb:40
+  # pkg:gem/psych#lib/psych/class_loader.rb:50
   def psych_omap; end
 
-  # pkg:gem/psych#lib/psych/class_loader.rb:40
+  # pkg:gem/psych#lib/psych/class_loader.rb:50
   def psych_set; end
 
-  # pkg:gem/psych#lib/psych/class_loader.rb:40
+  # pkg:gem/psych#lib/psych/class_loader.rb:50
   def range; end
 
-  # pkg:gem/psych#lib/psych/class_loader.rb:40
+  # pkg:gem/psych#lib/psych/class_loader.rb:50
   def rational; end
 
-  # pkg:gem/psych#lib/psych/class_loader.rb:40
+  # pkg:gem/psych#lib/psych/class_loader.rb:50
   def regexp; end
 
-  # pkg:gem/psych#lib/psych/class_loader.rb:40
+  # pkg:gem/psych#lib/psych/class_loader.rb:50
   def struct; end
 
-  # pkg:gem/psych#lib/psych/class_loader.rb:40
+  # pkg:gem/psych#lib/psych/class_loader.rb:50
   def symbol; end
 
   # pkg:gem/psych#lib/psych/class_loader.rb:33
@@ -725,13 +752,13 @@ class Psych::ClassLoader
 
   private
 
-  # pkg:gem/psych#lib/psych/class_loader.rb:49
+  # pkg:gem/psych#lib/psych/class_loader.rb:59
   def find(klassname); end
 
   # pkg:gem/psych#lib/psych.rb:15
   def path2class(_arg0); end
 
-  # pkg:gem/psych#lib/psych/class_loader.rb:53
+  # pkg:gem/psych#lib/psych/class_loader.rb:63
   def resolve(klassname); end
 end
 
@@ -741,19 +768,33 @@ Psych::ClassLoader::DATA = T.let(T.unsafe(nil), String)
 # pkg:gem/psych#lib/psych/class_loader.rb:12
 Psych::ClassLoader::ENCODING = T.let(T.unsafe(nil), String)
 
-# pkg:gem/psych#lib/psych/class_loader.rb:78
+# pkg:gem/psych#lib/psych/class_loader.rb:88
 class Psych::ClassLoader::Restricted < ::Psych::ClassLoader
-  # pkg:gem/psych#lib/psych/class_loader.rb:79
+  # pkg:gem/psych#lib/psych/class_loader.rb:95
   def initialize(classes, symbols); end
 
-  # pkg:gem/psych#lib/psych/class_loader.rb:85
+  # pkg:gem/psych#lib/psych/class_loader.rb:111
+  def check_ivars(obj); end
+
+  # pkg:gem/psych#lib/psych/class_loader.rb:118
+  def check_marshalable(klassname); end
+
+  # pkg:gem/psych#lib/psych/class_loader.rb:101
   def symbolize(sym); end
 
   private
 
-  # pkg:gem/psych#lib/psych/class_loader.rb:97
+  # pkg:gem/psych#lib/psych/class_loader.rb:124
   def find(klassname); end
 end
+
+# Core classes whose instances must not have instance variables
+# restored on them unless the class is explicitly permitted. Exact
+# class match only, so permitted subclasses (for example a String
+# subclass with its own ivars) still load.
+#
+# pkg:gem/psych#lib/psych/class_loader.rb:93
+Psych::ClassLoader::Restricted::BUILTIN_CLASSES = T.let(T.unsafe(nil), Array)
 
 # If an object defines +encode_with+, then an instance of Psych::Coder will
 # be passed to the method when the object is being serialized.  The Coder
@@ -849,10 +890,22 @@ class Psych::Coder
   def type; end
 end
 
-# pkg:gem/psych#lib/psych/exception.rb:23
+# pkg:gem/psych#lib/psych/exception.rb:29
 class Psych::DisallowedClass < ::Psych::Exception
-  # pkg:gem/psych#lib/psych/exception.rb:24
+  # pkg:gem/psych#lib/psych/exception.rb:30
   def initialize(action, klass_name); end
+end
+
+# pkg:gem/psych#lib/psych/exception.rb:41
+class Psych::DisallowedInstanceVariables < ::Psych::Exception
+  # pkg:gem/psych#lib/psych/exception.rb:42
+  def initialize(klass_name); end
+end
+
+# pkg:gem/psych#lib/psych/exception.rb:35
+class Psych::DisallowedMarshalable < ::Psych::Exception
+  # pkg:gem/psych#lib/psych/exception.rb:36
+  def initialize(klass_name); end
 end
 
 # pkg:gem/psych#lib/psych.rb:15
@@ -1219,6 +1272,12 @@ module Psych::JSON::YAMLEvents
 
   # pkg:gem/psych#lib/psych/json/yaml_events.rb:17
   def start_sequence(anchor, tag, implicit, style); end
+end
+
+# pkg:gem/psych#lib/psych/exception.rb:23
+class Psych::MergeLimitExceeded < ::Psych::Exception
+  # pkg:gem/psych#lib/psych/exception.rb:24
+  def initialize; end
 end
 
 # This class represents a {YAML Alias}[http://yaml.org/spec/1.1/#alias].
@@ -2090,84 +2149,90 @@ class Psych::Visitors::JSONTree < ::Psych::Visitors::YAMLTree
   end
 end
 
-# pkg:gem/psych#lib/psych/visitors/to_ruby.rb:484
+# pkg:gem/psych#lib/psych/visitors/to_ruby.rb:527
 class Psych::Visitors::NoAliasRuby < ::Psych::Visitors::ToRuby
-  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:485
+  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:528
   def visit_Psych_Nodes_Alias(o); end
 end
 
-# pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:577
+# pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:578
 class Psych::Visitors::RestrictedYAMLTree < ::Psych::Visitors::YAMLTree
-  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:589
+  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:590
   def initialize(emitter, ss, options); end
 
-  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:602
+  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:603
   def accept(target); end
 
-  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:614
+  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:615
   def visit_Symbol(sym); end
 end
 
-# pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:578
+# pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:579
 Psych::Visitors::RestrictedYAMLTree::DEFAULT_PERMITTED_CLASSES = T.let(T.unsafe(nil), Hash)
 
 # This class walks a YAML AST, converting each node to Ruby
 #
 # pkg:gem/psych#lib/psych.rb:15
 class Psych::Visitors::ToRuby < ::Psych::Visitors::Visitor
-  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:27
+  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:29
   def initialize(ss, class_loader, symbolize_names: T.unsafe(nil), freeze: T.unsafe(nil)); end
 
-  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:38
+  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:41
   def accept(target); end
 
-  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:25
+  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:27
   def class_loader; end
 
-  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:357
+  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:380
   def visit_Psych_Nodes_Alias(o); end
 
-  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:349
+  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:372
   def visit_Psych_Nodes_Document(o); end
 
-  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:169
+  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:179
   def visit_Psych_Nodes_Mapping(o); end
 
-  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:133
+  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:138
   def visit_Psych_Nodes_Scalar(o); end
 
-  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:137
+  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:142
   def visit_Psych_Nodes_Sequence(o); end
 
-  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:353
+  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:376
   def visit_Psych_Nodes_Stream(o); end
 
   private
 
-  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:374
+  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:397
   def allocate_anon_data(node, members); end
 
   # pkg:gem/psych#lib/psych.rb:15
   def build_exception(_arg0, _arg1); end
 
-  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:439
+  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:481
   def deduplicate(key); end
 
-  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:55
+  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:60
   def deserialize(o); end
 
-  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:453
+  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:495
   def init_with(o, h, node); end
 
-  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:363
+  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:454
+  def merge_hash(hash, other); end
+
+  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:465
+  def merge_key?(node); end
+
+  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:386
   def register(node, object); end
 
-  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:368
+  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:391
   def register_empty(object); end
 
   # Convert +klassname+ to a Class
   #
-  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:466
+  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:509
   def resolve_class(klassname); end
 
   # Resolve +klassname+ and ensure it is +parent+ or one of its
@@ -2176,26 +2241,32 @@ class Psych::Visitors::ToRuby < ::Psych::Visitors::Visitor
   # document could name an unrelated (but permitted) class and have its
   # state populated directly, bypassing the class's own init_with.
   #
-  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:475
+  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:518
   def resolve_subclass(klassname, parent); end
 
-  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:448
+  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:490
   def revive(klass, node); end
 
-  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:379
+  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:402
   def revive_data_members(hash, o); end
 
-  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:388
+  # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:411
   def revive_hash(hash, o, tagged = T.unsafe(nil)); end
 
   class << self
-    # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:19
+    # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:21
     def create(symbolize_names: T.unsafe(nil), freeze: T.unsafe(nil), strict_integer: T.unsafe(nil), parse_symbols: T.unsafe(nil)); end
   end
 end
 
 # pkg:gem/psych#lib/psych/visitors/to_ruby.rb:16
 Psych::Visitors::ToRuby::DATA_INITIALIZE = T.let(T.unsafe(nil), UnboundMethod)
+
+# pkg:gem/psych#lib/psych/visitors/to_ruby.rb:451
+Psych::Visitors::ToRuby::HASH_SIZE = T.let(T.unsafe(nil), UnboundMethod)
+
+# pkg:gem/psych#lib/psych/visitors/to_ruby.rb:19
+Psych::Visitors::ToRuby::MERGE_LIMIT = T.let(T.unsafe(nil), Integer)
 
 # pkg:gem/psych#lib/psych.rb:15
 class Psych::Visitors::Visitor
@@ -2259,16 +2330,16 @@ class Psych::Visitors::YAMLTree < ::Psych::Visitors::Visitor
   # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:94
   def tree; end
 
-  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:386
+  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:387
   def visit_Array(o); end
 
-  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:412
+  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:413
   def visit_BasicObject(o); end
 
   # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:286
   def visit_BigDecimal(o); end
 
-  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:349
+  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:350
   def visit_Class(o); end
 
   # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:259
@@ -2289,7 +2360,7 @@ class Psych::Visitors::YAMLTree < ::Psych::Visitors::Visitor
   # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:144
   def visit_Encoding(o); end
 
-  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:394
+  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:395
   def visit_Enumerator(o); end
 
   # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:217
@@ -2301,19 +2372,19 @@ class Psych::Visitors::YAMLTree < ::Psych::Visitors::Visitor
   # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:275
   def visit_Float(o); end
 
-  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:362
+  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:363
   def visit_Hash(o); end
 
   # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:269
   def visit_Integer(o); end
 
-  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:344
+  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:345
   def visit_Module(o); end
 
   # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:221
   def visit_NameError(o); end
 
-  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:400
+  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:401
   def visit_NilClass(o); end
 
   # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:149
@@ -2322,10 +2393,10 @@ class Psych::Visitors::YAMLTree < ::Psych::Visitors::Visitor
   # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:136
   def visit_Psych_Omap(o); end
 
-  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:375
+  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:376
   def visit_Psych_Set(o); end
 
-  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:354
+  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:355
   def visit_Range(o); end
 
   # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:246
@@ -2340,7 +2411,7 @@ class Psych::Visitors::YAMLTree < ::Psych::Visitors::Visitor
   # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:203
   def visit_Struct(o); end
 
-  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:404
+  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:405
   def visit_Symbol(o); end
 
   # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:241
@@ -2351,34 +2422,34 @@ class Psych::Visitors::YAMLTree < ::Psych::Visitors::Visitor
 
   private
 
-  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:426
+  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:427
   def binary?(string); end
 
-  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:534
+  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:535
   def dump_coder(o); end
 
-  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:499
+  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:500
   def dump_exception(o, msg); end
 
-  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:569
+  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:570
   def dump_ivars(target); end
 
-  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:547
+  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:548
   def emit_coder(c, o); end
 
-  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:525
+  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:526
   def format_date(date); end
 
-  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:517
+  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:518
   def format_time(time, utc = T.unsafe(nil)); end
 
-  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:529
+  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:530
   def register(target, yaml_obj); end
 
-  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:430
+  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:431
   def visit_array_subclass(o); end
 
-  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:461
+  # pkg:gem/psych#lib/psych/visitors/yaml_tree.rb:462
   def visit_hash_subclass(o); end
 
   class << self

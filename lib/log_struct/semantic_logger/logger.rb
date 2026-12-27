@@ -118,8 +118,9 @@ module LogStruct
       sig { params(logger: T.untyped).returns(T::Boolean) }
       def console_logger_with_console_appender?(logger)
         # rails server's logger writes to the STDOUT constant, which differs from $stdout when $stdout was replaced
-        ::SemanticLogger.appenders.console_output? &&
-          ::ActiveSupport::Logger.logger_outputs_to?(logger, $stdout, $stderr, STDOUT, STDERR) # rubocop:disable Style/GlobalStdStream
+        return false unless ::SemanticLogger.appenders.console_output?
+
+        ::ActiveSupport::Logger.logger_outputs_to?(logger, $stdout, $stderr, STDOUT, STDERR) # rubocop:disable Style/GlobalStdStream
       end
     end
 

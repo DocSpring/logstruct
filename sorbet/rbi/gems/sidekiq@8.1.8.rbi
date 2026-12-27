@@ -8,62 +8,11 @@
 # Patch the ActiveJob module
 #
 # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:36
-module ActiveJob
-  extend ::ActiveJob::EnqueueAfterTransactionCommit::ActiveJobMethods
-end
+module ActiveJob; end
 
 class ActiveJob::Base
   include ::Sidekiq::Job::Options
   extend ::Sidekiq::Job::Options::ClassMethods
-
-  # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:32
-  def sidekiq_options_hash; end
-
-  # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:32
-  def sidekiq_options_hash=(_arg0); end
-
-  # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:32
-  def sidekiq_retries_exhausted_block; end
-
-  # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:32
-  def sidekiq_retries_exhausted_block=(_arg0); end
-
-  # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:32
-  def sidekiq_retry_in_block; end
-
-  # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:32
-  def sidekiq_retry_in_block=(_arg0); end
-
-  class << self
-    # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:32
-    def sidekiq_options_hash; end
-
-    # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:32
-    def sidekiq_options_hash=(val); end
-
-    # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:32
-    def sidekiq_retries_exhausted_block; end
-
-    # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:32
-    def sidekiq_retries_exhausted_block=(val); end
-
-    # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:32
-    def sidekiq_retry_in_block; end
-
-    # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:32
-    def sidekiq_retry_in_block=(val); end
-
-    private
-
-    # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:32
-    def __synchronized_sidekiq_options_hash; end
-
-    # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:32
-    def __synchronized_sidekiq_retries_exhausted_block; end
-
-    # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:32
-    def __synchronized_sidekiq_retry_in_block; end
-  end
 end
 
 # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:37
@@ -269,55 +218,6 @@ class Sidekiq::ActiveJob::Wrapper
 
   # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:13
   def perform(job_data); end
-
-  # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:11
-  def sidekiq_options_hash; end
-
-  # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:11
-  def sidekiq_options_hash=(_arg0); end
-
-  # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:11
-  def sidekiq_retries_exhausted_block; end
-
-  # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:11
-  def sidekiq_retries_exhausted_block=(_arg0); end
-
-  # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:11
-  def sidekiq_retry_in_block; end
-
-  # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:11
-  def sidekiq_retry_in_block=(_arg0); end
-
-  class << self
-    # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:11
-    def sidekiq_options_hash; end
-
-    # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:11
-    def sidekiq_options_hash=(val); end
-
-    # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:11
-    def sidekiq_retries_exhausted_block; end
-
-    # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:11
-    def sidekiq_retries_exhausted_block=(val); end
-
-    # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:11
-    def sidekiq_retry_in_block; end
-
-    # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:11
-    def sidekiq_retry_in_block=(val); end
-
-    private
-
-    # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:11
-    def __synchronized_sidekiq_options_hash; end
-
-    # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:11
-    def __synchronized_sidekiq_retries_exhausted_block; end
-
-    # pkg:gem/sidekiq#lib/active_job/queue_adapters/sidekiq_adapter.rb:11
-    def __synchronized_sidekiq_retry_in_block; end
-  end
 end
 
 # pkg:gem/sidekiq#lib/sidekiq/api.rb:20
@@ -569,10 +469,10 @@ class Sidekiq::Config
   # pkg:gem/sidekiq#lib/sidekiq/config.rb:63
   def initialize(options = T.unsafe(nil)); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:71
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:73
   def [](*args, **, &block); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:71
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:73
   def []=(*args, **, &block); end
 
   # How frequently Redis should be checked by a random Sidekiq process for
@@ -581,27 +481,27 @@ class Sidekiq::Config
   #
   # See sidekiq/scheduled.rb for an in-depth explanation of this value
   #
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:251
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:276
   def average_scheduled_poll_interval=(interval); end
 
   # register a new queue processing subsystem
   #
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:134
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:136
   def capsule(name); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:72
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:74
   def capsules; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:117
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:119
   def client_middleware; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:91
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:93
   def concurrency; end
 
   # LEGACY: edits the default capsule
   # config.concurrency = 5
   #
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:87
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:89
   def concurrency=(val); end
 
   # Death handlers are called when all retries for a job have been exhausted and
@@ -613,13 +513,13 @@ class Sidekiq::Config
   #   end
   # end
   #
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:242
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:267
   def death_handlers; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:129
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:131
   def default_capsule(&block); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:71
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:73
   def dig(*args, **, &block); end
 
   # Register a proc to handle any error which occurs within the Sidekiq process.
@@ -630,47 +530,47 @@ class Sidekiq::Config
   #
   # The default error handler logs errors to @logger.
   #
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:262
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:287
   def error_handlers; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:71
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:73
   def fetch(*args, **, &block); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:227
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:252
   def freeze!; end
 
   # INTERNAL USE ONLY
   #
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:301
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:326
   def handle_exception(ex, ctx = T.unsafe(nil)); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:71
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:73
   def has_key?(*args, **, &block); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:75
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:77
   def inspect; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:71
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:73
   def key?(*args, **, &block); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:157
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:171
   def local_redis_pool; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:280
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:305
   def logger; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:291
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:316
   def logger=(logger); end
 
   # find a singleton
   #
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:219
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:244
   def lookup(name, default_class = T.unsafe(nil)); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:71
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:73
   def merge!(*args, **, &block); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:163
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:188
   def new_redis_pool(size, name = T.unsafe(nil)); end
 
   # Register a block to run at a point in the Sidekiq lifecycle.
@@ -682,10 +582,15 @@ class Sidekiq::Config
   #     end
   #   end
   #
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:274
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:299
   def on(event, &block); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:113
+  # Remember which code created the pool, so a future error message can possibly reference it
+  #
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:181
+  def pool_origin; end
+
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:115
   def queues; end
 
   # Edit the default capsule.
@@ -699,44 +604,44 @@ class Sidekiq::Config
   # are ridiculous and unnecessarily expensive. You can get random queue ordering
   # by explicitly setting all weights to 1.
   #
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:109
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:111
   def queues=(val); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:149
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:163
   def reap_idle_redis_connections(timeout = T.unsafe(nil)); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:185
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:210
   def redis; end
 
   # All capsules must use the same Redis configuration
   #
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:145
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:147
   def redis=(hash); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:169
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:194
   def redis_info; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:153
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:167
   def redis_pool; end
 
   # register global singletons which can be accessed elsewhere
   #
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:208
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:233
   def register(name, instance); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:123
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:125
   def server_middleware; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:73
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:75
   def thread_priority; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:73
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:75
   def thread_priority=(_arg0); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:81
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:83
   def to_json(*); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/config.rb:95
+  # pkg:gem/sidekiq#lib/sidekiq/config.rb:97
   def total_concurrency; end
 end
 
@@ -782,9 +687,9 @@ Sidekiq::DEFAULT_THREAD_PRIORITY = T.let(T.unsafe(nil), Integer)
 # their retries and are helding in this set pending some sort of manual
 # fix. They will be removed after 6 months (dead_timeout) if not.
 #
-# pkg:gem/sidekiq#lib/sidekiq/api.rb:931
+# pkg:gem/sidekiq#lib/sidekiq/api.rb:933
 class Sidekiq::DeadSet < ::Sidekiq::JobSet
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:932
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:934
   def initialize; end
 
   # Add the given job to the Dead set.
@@ -793,12 +698,12 @@ class Sidekiq::DeadSet < ::Sidekiq::JobSet
   # @option opts [Boolean] :trim (true) Whether Sidekiq should trim the structure to keep it within configuration
   # @option opts [Exception] :ex (RuntimeError) An exception to pass to the death handlers
   #
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:953
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:955
   def kill(message, opts = T.unsafe(nil)); end
 
   # Trim dead jobs which are over our storage limits
   #
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:937
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:939
   def trim; end
 end
 
@@ -820,12 +725,12 @@ end
 
 # Persisted iteration state from Redis for jobs using Sidekiq::IterableJob.
 #
-# pkg:gem/sidekiq#lib/sidekiq/api.rb:1407
+# pkg:gem/sidekiq#lib/sidekiq/api.rb:1409
 class Sidekiq::IterableJobQuery
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1408
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1410
   def initialize(jids); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1412
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1414
   def [](jid); end
 
   private
@@ -833,50 +738,50 @@ class Sidekiq::IterableJobQuery
   # Bulk-fetch iteration state for multiple JIDs in a single Redis pipeline.
   # Returns a Hash of { jid => State } for JIDs that have iteration state.
   #
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1420
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1422
   def bulk_fetch(jids); end
 end
 
-# pkg:gem/sidekiq#lib/sidekiq/api.rb:1443
+# pkg:gem/sidekiq#lib/sidekiq/api.rb:1445
 class Sidekiq::IterableJobQuery::State < ::Struct
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1460
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1462
   def cancelled; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1452
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1454
   def cursor; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1444
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1446
   def executions; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1443
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1445
   def jid; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1443
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1445
   def jid=(_); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1443
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1445
   def raw; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1443
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1445
   def raw=(_); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1448
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1450
   def runtime; end
 
   class << self
-    # pkg:gem/sidekiq#lib/sidekiq/api.rb:1443
+    # pkg:gem/sidekiq#lib/sidekiq/api.rb:1445
     def [](*_arg0); end
 
-    # pkg:gem/sidekiq#lib/sidekiq/api.rb:1443
+    # pkg:gem/sidekiq#lib/sidekiq/api.rb:1445
     def inspect; end
 
-    # pkg:gem/sidekiq#lib/sidekiq/api.rb:1443
+    # pkg:gem/sidekiq#lib/sidekiq/api.rb:1445
     def keyword_init?; end
 
-    # pkg:gem/sidekiq#lib/sidekiq/api.rb:1443
+    # pkg:gem/sidekiq#lib/sidekiq/api.rb:1445
     def members; end
 
-    # pkg:gem/sidekiq#lib/sidekiq/api.rb:1443
+    # pkg:gem/sidekiq#lib/sidekiq/api.rb:1445
     def new(*_arg0); end
   end
 end
@@ -927,28 +832,28 @@ module Sidekiq::Job
 
   # This attribute is implementation-specific and not a public API
   #
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:163
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:154
   def _context; end
 
   # This attribute is implementation-specific and not a public API
   #
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:163
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:154
   def _context=(_arg0); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:176
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:167
   def interrupted?; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:160
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:151
   def jid; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:160
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:151
   def jid=(_arg0); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:172
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:163
   def logger; end
 
   class << self
-    # pkg:gem/sidekiq#lib/sidekiq/job.rb:165
+    # pkg:gem/sidekiq#lib/sidekiq/job.rb:156
     def included(base); end
   end
 end
@@ -991,27 +896,27 @@ end
 #   When I sign up as "foo@example.com"
 #   Then I should receive a welcome email to "foo@example.com"
 #
-# pkg:gem/sidekiq#lib/sidekiq/job.rb:277
+# pkg:gem/sidekiq#lib/sidekiq/job.rb:268
 module Sidekiq::Job::ClassMethods
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:393
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:384
   def build_client; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:378
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:369
   def client_push(item); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:278
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:269
   def delay(*args); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:282
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:273
   def delay_for(*args); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:286
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:277
   def delay_until(*args); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:298
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:289
   def perform_async(*args); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:359
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:350
   def perform_at(interval, *args); end
 
   # Push a large number of jobs to Redis, while limiting the batch of
@@ -1046,27 +951,27 @@ module Sidekiq::Job::ClassMethods
   #
   #     SomeJob.perform_bulk([[1], [2]], at: [Time.now.to_f + 30, Time.now.to_f + 60])
   #
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:341
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:332
   def perform_bulk(*args, **kwargs); end
 
   # +interval+ must be a timestamp, numeric or something that acts
   #   numeric (like an activesupport time interval).
   #
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:347
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:338
   def perform_in(interval, *args); end
 
   # Inline execution of job's perform method after passing through Sidekiq.client_middleware and Sidekiq.server_middleware
   #
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:303
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:294
   def perform_inline(*args); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:306
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:297
   def perform_sync(*args); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:290
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:281
   def queue_as(q); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:294
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:285
   def set(options); end
 
   # Allows customization for this type of Job.
@@ -1082,7 +987,7 @@ module Sidekiq::Job::ClassMethods
   # In practice, any option is allowed.  This is the main mechanism to configure the
   # options for a specific job.
   #
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:374
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:365
   def sidekiq_options(opts = T.unsafe(nil)); end
 end
 
@@ -1422,18 +1327,56 @@ Sidekiq::Job::Iterable::STATE_TTL = T.let(T.unsafe(nil), Integer)
 module Sidekiq::Job::Options
   mixes_in_class_methods ::Sidekiq::Job::Options::ClassMethods
 
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:77
+  def sidekiq_options_hash; end
+
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:77
+  def sidekiq_options_hash=(_arg0); end
+
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:77
+  def sidekiq_retries_exhausted_block; end
+
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:77
+  def sidekiq_retries_exhausted_block=(_arg0); end
+
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:77
+  def sidekiq_retry_in_block; end
+
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:77
+  def sidekiq_retry_in_block=(_arg0); end
+
   class << self
-    # pkg:gem/sidekiq#lib/sidekiq/job.rb:49
+    # The readers fall back to the superclass, so a subclass sees its
+    # parent's value until it sets its own.
+    #
+    # pkg:gem/sidekiq#lib/sidekiq/job.rb:60
+    def define_class_attribute(mod, name); end
+
+    # pkg:gem/sidekiq#lib/sidekiq/job.rb:76
+    def define_instance_attribute(mod, name); end
+
+    # pkg:gem/sidekiq#lib/sidekiq/job.rb:51
     def included(base); end
   end
 end
 
-# pkg:gem/sidekiq#lib/sidekiq/job.rb:56
+# pkg:gem/sidekiq#lib/sidekiq/job.rb:49
+Sidekiq::Job::Options::ATTRIBUTES = T.let(T.unsafe(nil), Array)
+
+# pkg:gem/sidekiq#lib/sidekiq/job.rb:90
 module Sidekiq::Job::Options::ClassMethods
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:88
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:120
   def get_sidekiq_options; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:92
+  # Defines class-level attributes that subclasses inherit and can
+  # override, with instance-level readers and writers.
+  #
+  # Values are stored in instance variables on the class that set them,
+  # and readers fall back to the superclass. This defines each method
+  # once, on the class that declares the attribute, rather than a new
+  # closure every time a subclass sets a value.
+  #
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:131
   def sidekiq_class_attribute(*attrs); end
 
   # Allows customization for this type of Job.
@@ -1448,60 +1391,75 @@ module Sidekiq::Job::Options::ClassMethods
   # In practice, any option is allowed.  This is the main mechanism to configure the
   # options for a specific job.
   #
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:71
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:103
   def sidekiq_options(opts = T.unsafe(nil)); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:84
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:61
+  def sidekiq_options_hash; end
+
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:61
+  def sidekiq_options_hash=(val); end
+
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:116
   def sidekiq_retries_exhausted(&block); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:80
-  def sidekiq_retry_in(&block); end
-end
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:61
+  def sidekiq_retries_exhausted_block; end
 
-# pkg:gem/sidekiq#lib/sidekiq/job.rb:57
-Sidekiq::Job::Options::ClassMethods::ACCESSOR_MUTEX = T.let(T.unsafe(nil), Thread::Mutex)
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:61
+  def sidekiq_retries_exhausted_block=(val); end
+
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:112
+  def sidekiq_retry_in(&block); end
+
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:61
+  def sidekiq_retry_in_block; end
+
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:61
+  def sidekiq_retry_in_block=(val); end
+end
 
 # This helper class encapsulates the set options for `set`, e.g.
 #
 #     SomeJob.set(queue: 'foo').perform_async(....)
 #
-# pkg:gem/sidekiq#lib/sidekiq/job.rb:184
+# pkg:gem/sidekiq#lib/sidekiq/job.rb:175
 class Sidekiq::Job::Setter
   include ::Sidekiq::JobUtil
 
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:187
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:178
   def initialize(klass, opts); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:205
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:196
   def perform_async(*args); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:263
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:254
   def perform_at(interval, *args); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:253
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:244
   def perform_bulk(args, **options); end
 
   # +interval+ must be a timestamp, numeric or something that acts
   #   numeric (like an activesupport time interval).
   #
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:260
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:251
   def perform_in(interval, *args); end
 
   # Explicit inline execution of a job. Returns nil if the job did not
   # execute, true otherwise.
   #
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:215
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:206
   def perform_inline(*args); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:251
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:242
   def perform_sync(*args); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:197
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:188
   def set(options); end
 
   private
 
-  # pkg:gem/sidekiq#lib/sidekiq/job.rb:267
+  # pkg:gem/sidekiq#lib/sidekiq/job.rb:258
   def at(interval); end
 end
 
@@ -1624,17 +1582,17 @@ Sidekiq::JobRecord::GLOBALID_KEY = T.let(T.unsafe(nil), String)
 #
 # pkg:gem/sidekiq#lib/sidekiq/api.rb:726
 class Sidekiq::JobSet < ::Sidekiq::SortedSet
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:903
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:905
   def delete(score, jid); end
 
   # @api private
   #
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:887
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:889
   def delete_by_jid(score, jid); end
 
   # @api private
   #
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:877
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:879
   def delete_by_value(name, value); end
 
   # pkg:gem/sidekiq#lib/sidekiq/api.rb:771
@@ -1701,7 +1659,7 @@ module Sidekiq::JobUtil
 
   private
 
-  # pkg:gem/sidekiq#lib/sidekiq/job_util.rb:109
+  # pkg:gem/sidekiq#lib/sidekiq/job_util.rb:114
   def json_unsafe?(item); end
 end
 
@@ -1808,7 +1766,7 @@ end
 # A precise time histogram stores every time. Instead we break times into a set of
 # known buckets and increment counts of the associated time bucket. Even if we call
 # the histogram a million times, we'll still only store 26 buckets.
-# NB: needs to be thread-safe or resiliant to races.
+# NB: needs to be thread-safe or resilient to races.
 #
 # To store this data, we use Redis' BITFIELD command to store unsigned 16-bit counters
 # per bucket per klass per minute. It's unlikely that most people will be executing more
@@ -2156,17 +2114,17 @@ Sidekiq::NAME = T.let(T.unsafe(nil), String)
 #   'embedded' => true,
 # }
 #
-# pkg:gem/sidekiq#lib/sidekiq/api.rb:1123
+# pkg:gem/sidekiq#lib/sidekiq/api.rb:1125
 class Sidekiq::Process
   # @api private
   #
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1126
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1128
   def initialize(hash); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1138
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1140
   def [](key); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1174
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1176
   def capsules; end
 
   # Signal this process to log backtraces for all threads.
@@ -2174,27 +2132,27 @@ class Sidekiq::Process
   # still sending a heartbeat.
   # This method is *asynchronous* and it can take 5-10 seconds.
   #
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1210
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1212
   def dump_threads; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1182
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1184
   def embedded?; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1145
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1147
   def id; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1142
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1144
   def identity; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1134
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1136
   def labels; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1219
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1221
   def leader?; end
 
   # deprecated, use capsules below
   #
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1148
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1150
   def queues; end
 
   # Signal this process to stop processing new jobs.
@@ -2202,7 +2160,7 @@ class Sidekiq::Process
   # This method is *asynchronous* and it can take 5-10
   # seconds for the process to quiet.
   #
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1190
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1192
   def quiet!; end
 
   # Signal this process to shutdown.
@@ -2210,28 +2168,28 @@ class Sidekiq::Process
   # This method is *asynchronous* and it can take 5-10
   # seconds for the process to start shutting down.
   #
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1200
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1202
   def stop!; end
 
   # @return [Boolean] true if this process is quiet or shutting down
   #
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1215
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1217
   def stopping?; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1130
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1132
   def tag; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1178
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1180
   def version; end
 
   # deprecated, use capsules below
   #
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1158
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1160
   def weights; end
 
   private
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1225
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1227
   def signal(sig); end
 end
 
@@ -2241,23 +2199,23 @@ end
 #
 # @yieldparam [Sidekiq::Process]
 #
-# pkg:gem/sidekiq#lib/sidekiq/api.rb:984
+# pkg:gem/sidekiq#lib/sidekiq/api.rb:986
 class Sidekiq::ProcessSet
   include ::Enumerable
 
   # @api private
   #
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1007
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1009
   def initialize(clean_plz = T.unsafe(nil)); end
 
   # Cleans up dead processes recorded in Redis.
   # Returns the number of processes cleaned.
   # @api private
   #
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1015
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1017
   def cleanup; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1039
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1041
   def each; end
 
   # Returns the identity of the current cluster leader or "" if no leader.
@@ -2266,7 +2224,7 @@ class Sidekiq::ProcessSet
   # @return [String] Identity of cluster leader
   # @return [String] empty string if no leader
   #
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1097
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1099
   def leader; end
 
   # This method is not guaranteed accurate since it does not prune the set
@@ -2275,7 +2233,7 @@ class Sidekiq::ProcessSet
   # 60 seconds.
   # @return [Integer] current number of registered Sidekiq processes
   #
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1074
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1076
   def size; end
 
   # Total number of threads available to execute jobs.
@@ -2283,67 +2241,67 @@ class Sidekiq::ProcessSet
   # less than or equal to your licensed concurrency.
   # @return [Integer] the sum of process concurrency
   #
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1082
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1084
   def total_concurrency; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1090
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1092
   def total_rss; end
 
   # @return [Integer] total amount of RSS memory consumed by Sidekiq processes
   #
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1087
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1089
   def total_rss_in_kb; end
 
   class << self
-    # pkg:gem/sidekiq#lib/sidekiq/api.rb:987
+    # pkg:gem/sidekiq#lib/sidekiq/api.rb:989
     def [](identity); end
   end
 end
 
-# pkg:gem/sidekiq#lib/sidekiq/api.rb:1384
+# pkg:gem/sidekiq#lib/sidekiq/api.rb:1386
 class Sidekiq::ProfileRecord
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1387
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1389
   def initialize(arr); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1401
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1403
   def data; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1385
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1387
   def elapsed; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1385
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1387
   def jid; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1397
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1399
   def key; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1385
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1387
   def size; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1385
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1387
   def started_at; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1385
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1387
   def token; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1385
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1387
   def type; end
 end
 
-# pkg:gem/sidekiq#lib/sidekiq/api.rb:1352
+# pkg:gem/sidekiq#lib/sidekiq/api.rb:1354
 class Sidekiq::ProfileSet
   include ::Enumerable
 
   # This is a point in time/snapshot API, you'll need to instantiate a new instance
   # if you want to fetch newer records.
   #
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1357
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1359
   def initialize; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1370
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1372
   def each(&block); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1366
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1368
   def size; end
 end
 
@@ -2437,15 +2395,15 @@ end
 
 # pkg:gem/sidekiq#lib/sidekiq/redis_client_adapter.rb:7
 class Sidekiq::RedisClientAdapter
-  # pkg:gem/sidekiq#lib/sidekiq/redis_client_adapter.rb:62
+  # pkg:gem/sidekiq#lib/sidekiq/redis_client_adapter.rb:64
   def initialize(options); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/redis_client_adapter.rb:78
+  # pkg:gem/sidekiq#lib/sidekiq/redis_client_adapter.rb:80
   def new_client; end
 
   private
 
-  # pkg:gem/sidekiq#lib/sidekiq/redis_client_adapter.rb:84
+  # pkg:gem/sidekiq#lib/sidekiq/redis_client_adapter.rb:86
   def client_opts(options); end
 end
 
@@ -2455,15 +2413,15 @@ Sidekiq::RedisClientAdapter::BaseError = RedisClient::Error
 # pkg:gem/sidekiq#lib/sidekiq/redis_client_adapter.rb:9
 Sidekiq::RedisClientAdapter::CommandError = RedisClient::CommandError
 
-# pkg:gem/sidekiq#lib/sidekiq/redis_client_adapter.rb:54
+# pkg:gem/sidekiq#lib/sidekiq/redis_client_adapter.rb:56
 class Sidekiq::RedisClientAdapter::CompatClient < ::RedisClient::Decorator::Client
   include ::Sidekiq::RedisClientAdapter::CompatMethods
 
-  # pkg:gem/sidekiq#lib/sidekiq/redis_client_adapter.rb:57
+  # pkg:gem/sidekiq#lib/sidekiq/redis_client_adapter.rb:59
   def config; end
 end
 
-# pkg:gem/sidekiq#lib/sidekiq/redis_client_adapter.rb:54
+# pkg:gem/sidekiq#lib/sidekiq/redis_client_adapter.rb:56
 class Sidekiq::RedisClientAdapter::CompatClient::Pipeline < ::RedisClient::Decorator::Pipeline
   include ::Sidekiq::RedisClientAdapter::CompatMethods
 end
@@ -2625,10 +2583,10 @@ module Sidekiq::RedisClientAdapter::CompatMethods
   # this allows us to use methods like `conn.hmset(...)` instead of having to use
   # redis-client's native `conn.call("hmset", ...)`
   #
-  # pkg:gem/sidekiq#lib/sidekiq/redis_client_adapter.rb:43
+  # pkg:gem/sidekiq#lib/sidekiq/redis_client_adapter.rb:45
   def method_missing(*args, **, &block); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/redis_client_adapter.rb:49
+  # pkg:gem/sidekiq#lib/sidekiq/redis_client_adapter.rb:51
   def respond_to_missing?(name, include_private = T.unsafe(nil)); end
 end
 
@@ -2652,18 +2610,25 @@ module Sidekiq::RedisConnection
 
     private
 
-    # pkg:gem/sidekiq#lib/sidekiq/redis_connection.rb:52
+    # pkg:gem/sidekiq#lib/sidekiq/redis_connection.rb:55
     def deep_symbolize_keys(object); end
 
-    # pkg:gem/sidekiq#lib/sidekiq/redis_connection.rb:92
+    # pkg:gem/sidekiq#lib/sidekiq/redis_connection.rb:101
     def determine_redis_provider; end
 
-    # pkg:gem/sidekiq#lib/sidekiq/redis_connection.rb:65
+    # Replace the password in a Redis URL. A URL which can't be parsed may
+    # still hold a password, so it is redacted completely rather than letting
+    # URI::InvalidURIError (which quotes the URL) escape.
+    #
+    # pkg:gem/sidekiq#lib/sidekiq/redis_connection.rb:92
+    def redact_uri(url, redacted); end
+
+    # pkg:gem/sidekiq#lib/sidekiq/redis_connection.rb:68
     def scrub(options); end
 
     # Wrap hard-coded passwords in a Proc to avoid logging the value
     #
-    # pkg:gem/sidekiq#lib/sidekiq/redis_connection.rb:44
+    # pkg:gem/sidekiq#lib/sidekiq/redis_connection.rb:47
     def wrap(pwd); end
   end
 end
@@ -2671,18 +2636,18 @@ end
 # The set of retries within Sidekiq.
 # See the API wiki page for usage notes and examples.
 #
-# pkg:gem/sidekiq#lib/sidekiq/api.rb:920
+# pkg:gem/sidekiq#lib/sidekiq/api.rb:922
 class Sidekiq::RetrySet < ::Sidekiq::JobSet
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:921
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:923
   def initialize; end
 end
 
 # The set of scheduled jobs within Sidekiq.
 # See the API wiki page for usage notes and examples.
 #
-# pkg:gem/sidekiq#lib/sidekiq/api.rb:910
+# pkg:gem/sidekiq#lib/sidekiq/api.rb:912
 class Sidekiq::ScheduledSet < ::Sidekiq::JobSet
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:911
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:913
   def initialize; end
 end
 
@@ -2979,27 +2944,27 @@ Sidekiq::VERSION = T.let(T.unsafe(nil), String)
 
 # Sidekiq::Work represents a job which is currently executing.
 #
-# pkg:gem/sidekiq#lib/sidekiq/api.rb:1319
+# pkg:gem/sidekiq#lib/sidekiq/api.rb:1321
 class Sidekiq::Work
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1323
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1325
   def initialize(pid, tid, hsh); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1338
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1340
   def job; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1342
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1344
   def payload; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1320
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1322
   def process_id; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1330
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1332
   def queue; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1334
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1336
   def run_at; end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1321
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1323
   def thread_id; end
 end
 
@@ -3021,11 +2986,11 @@ end
 #      # [work.queue, work.run_at, work.payload]
 #    end
 #
-# pkg:gem/sidekiq#lib/sidekiq/api.rb:1255
+# pkg:gem/sidekiq#lib/sidekiq/api.rb:1257
 class Sidekiq::WorkSet
   include ::Enumerable
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1258
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1260
   def each(&block); end
 
   # Find the work which represents a job with the given JID.
@@ -3034,10 +2999,10 @@ class Sidekiq::WorkSet
   # @param jid [String] the job identifier
   # @return [Sidekiq::Work] the work or nil
   #
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1308
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1310
   def find_work(jid); end
 
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1315
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1317
   def find_work_by_jid(jid); end
 
   # Note that #size is only as accurate as Sidekiq's heartbeat,
@@ -3047,7 +3012,7 @@ class Sidekiq::WorkSet
   # processes but the alternative is a global counter
   # which can easily get out of sync with crashy processes.
   #
-  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1287
+  # pkg:gem/sidekiq#lib/sidekiq/api.rb:1289
   def size; end
 end
 
@@ -3067,5 +3032,5 @@ Sidekiq::Worker = Sidekiq::Job
 # Is "worker" a process, a type of job, a thread? Undefined!
 # WorkSet better describes the data.
 #
-# pkg:gem/sidekiq#lib/sidekiq/api.rb:1350
+# pkg:gem/sidekiq#lib/sidekiq/api.rb:1352
 Sidekiq::Workers = Sidekiq::WorkSet

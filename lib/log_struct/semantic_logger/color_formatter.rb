@@ -30,11 +30,11 @@ module LogStruct
         # Handle LogStruct types specially with colorization
         if log.payload.is_a?(Hash) || log.payload.is_a?(T::Struct)
           formatted = format_logstruct_payload(log, logger)
-          formatted if formatted
-        else
-          # For plain messages, use SemanticLogger's default colorization
-          super
+          return formatted if formatted
         end
+
+        # For plain messages, and payloads that couldn't be formatted, use SemanticLogger's default colorization
+        super
       end
 
       # The parts of a plain line that hold what was logged, scrubbed like the strings in a JSON line

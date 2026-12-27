@@ -11,6 +11,8 @@ overrides:
   'minimatch@>=7.0.0 <11.0.8': ^11.0.8
   # jsdom asks for ws ^8.18, and versions before 8.23 answer every ping, so a peer can exhaust memory
   'ws@>=8.0.0 <8.23.0': ^8.23.0
+  # jsdom 26 asks for parse5 ^7, and versions before 8.1.1 can be made to loop on bad surrogate pairs
+  'parse5@>=7.0.0 <8.1.1': ^8.1.1
 
 auditConfig:
   ignoreGhsas:

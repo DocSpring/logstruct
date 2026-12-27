@@ -1,0 +1,5 @@
+---
+ignore:
+  # rdoc's ri documentation server on Windows. rdoc is a development dependency here (irb and solargraph), and
+  # solargraph 0.62 pins rdoc ~> 7.0. Drop this once solargraph allows rdoc 8.2.
+  - GHSA-r7hm-9qmr-qfh4
