@@ -24,7 +24,7 @@
   "devDependencies": {
     "@docspring/cspell-lockfile-dicts": "^1.2.0",
     "cspell": "^10.7.0",
-    "jscpd": "^5.4.3",
+    "jscpd": "^5.4.4",
     "prettier": "^3.10.3"
   },
   "pnpm": {
