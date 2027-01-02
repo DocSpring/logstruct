@@ -7,7 +7,7 @@ PATH
       globalid (>= 1.0)
       lograge (>= 0.11)
       railties (>= 7.1)
-      semantic_logger (>= 4.15, < 6.0)
+      semantic_logger (>= 4.15, < 7.0)
       sorbet-runtime (>= 0.6.12698)
 
 GEM
@@ -366,7 +366,7 @@ GEM
     rubydex (0.4.4-x86_64-linux)
     safely_block (1.0.0)
     securerandom (0.4.1)
-    semantic_logger (5.4.0)
+    semantic_logger (6.0.0)
       concurrent-ruby (~> 1.0)
       logger (~> 1.5)
     sentry-ruby (7.3.0)
